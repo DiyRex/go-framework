@@ -56,8 +56,8 @@ func AttachData(data []byte, name string) Attachment {
 	return Attachment{data: data, name: name}
 }
 
-// Upload represents an uploaded file from an HTTP request, such as the
-// *web.Upload returned by r.File.
+// Upload represents an uploaded file from an HTTP request, such as a
+// *web.Upload field bound from a validated form.
 type Upload interface {
 	// Path returns the path to the temporary uploaded file on disk.
 	Path() string

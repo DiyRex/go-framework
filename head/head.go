@@ -16,7 +16,7 @@
 //
 //		head.Merge(r, head.Head{Title: post.Title, Description: post.Excerpt})
 //
-//		return web.View(views.PostsShow(post))
+//		return web.View("posts.show", post)
 //	}
 //
 // Layouts render the accumulated tags through the head template helper

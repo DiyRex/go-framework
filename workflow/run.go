@@ -458,8 +458,8 @@ func (e *fatalError) Unwrap() error { return e.err }
 // of the configured [Backoff], such as when honoring an API rate-limit header.
 // The failed attempt still counts toward [Tries]:
 //
-//	if response.Status() == http.StatusTooManyRequests {
-//		return workflow.RetryAfter(time.Minute, errors.New("the CRM is busy"))
+//	if wait, ok := res.RetryAfter(ctx); ok {
+//		return workflow.RetryAfter(wait, errors.New("the CRM is busy"))
 //	}
 func RetryAfter(wait time.Duration, err error) error {
 	return &retryError{err: err, after: wait}

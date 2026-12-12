@@ -74,7 +74,7 @@ func (p Page) size() int {
 // Offset returns the number of items to skip before this page. Use it when
 // writing a paginated SQL query by hand:
 //
-//	err := db.Select(ctx, &rows, "select * from subscribers order by id limit ? offset ?", page.Size, page.Offset())
+//	subscribers, err := db.Select[Subscriber](ctx, "select * from subscribers order by id limit ? offset ?", page.Size, page.Offset())
 func (p Page) Offset() int {
 	before, size := p.number()-1, p.size()
 	if before > math.MaxInt/size {
@@ -270,8 +270,11 @@ type Paginator[T any] struct {
 // Use it when you run your own count and limit/offset queries:
 //
 //	page := r.Page(15)
-//	var subscribers []Subscriber
-//	err := db.Select(r, &subscribers, "select id, email from subscribers order by id limit ? offset ?", page.Size, page.Offset())
+//	subscribers, err := db.Select[Subscriber](r, "select id, email from subscribers order by id limit ? offset ?", page.Size, page.Offset())
+//	if err != nil {
+//		return web.Fail(err)
+//	}
+//	total, err := db.SelectOne[int](r, "select count(*) from subscribers")
 //	if err != nil {
 //		return web.Fail(err)
 //	}
